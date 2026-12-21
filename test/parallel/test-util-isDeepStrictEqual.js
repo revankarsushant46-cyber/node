@@ -18,6 +18,15 @@ function notUtilIsDeepStrict(a, b) {
   assert.strictEqual(util.isDeepStrictEqual(b, a), false);
 }
 
+test('small sets distinguish undefined from an exhausted iterator', () => {
+  const shared = { k: 1 };
+  const pair = new Set([shared, { k: 1 }]);
+  notUtilIsDeepStrict(new Set([shared, undefined]), pair);
+  notUtilIsDeepStrict(new Set([undefined, shared]), pair);
+  utilIsDeepStrict(new Set([shared, undefined]), new Set([{ k: 1 }, undefined]));
+  utilIsDeepStrict(pair, new Set([shared, { k: 1 }]));
+});
+
 // Handle boxed primitives
 {
   const boxedString = new String('test');
